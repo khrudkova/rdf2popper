@@ -1,0 +1,26 @@
+[
+    {
+        "timestamp": "2026-03-26T12:49:58.947036",
+        "experiment": "numeric-zendo2",
+        "model_code": [
+            "zendo(A):- piece(A,B),rotation(B,E),geq(E,0.751),leq(E,4.16).",
+            "zendo(A):- piece(A,F),position(F,B,D),add(D,B,C),leq(C,6.459)."
+        ],
+        "metrics": {
+            "TP": 6,
+            "FN": 0,
+            "TN": 5,
+            "FP": 1,
+            "Accuracy_%": 91.67,
+            "Precision_%": 85.71,
+            "Recall_%": 100.0,
+            "F1_Score_%": 92.31
+        },
+        "errors": {
+            "false_negatives": [],
+            "false_positives": [
+                "zendo(55)"
+            ]
+        }
+    }
+]

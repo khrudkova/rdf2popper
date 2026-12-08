@@ -1,4 +1,7 @@
 # rdf2popper evaluation experiments
+
+This directory archives Phase 1 round-trip tasks. See the [experiment index](../README.md) for the other ILP Meets RDF experiments.
+
 - [Popper](https://github.com/logic-and-learning-lab/Popper/tree/main) v4.3.0
 - [numsynth-aaai23](https://github.com/celinehocquette/numsynth-aaai23/tree/main)
 ## 1. numeric-zendo1

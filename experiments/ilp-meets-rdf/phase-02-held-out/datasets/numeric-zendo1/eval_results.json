@@ -1,0 +1,23 @@
+[
+    {
+        "timestamp": "2026-03-26T12:49:58.887088",
+        "experiment": "numeric-zendo1",
+        "model_code": [
+            "zendo(A):- piece(A,C),contact(C,B),size(B,D),geq(D,4.12)."
+        ],
+        "metrics": {
+            "TP": 6,
+            "FN": 0,
+            "TN": 6,
+            "FP": 0,
+            "Accuracy_%": 100.0,
+            "Precision_%": 100.0,
+            "Recall_%": 100.0,
+            "F1_Score_%": 100.0
+        },
+        "errors": {
+            "false_negatives": [],
+            "false_positives": []
+        }
+    }
+]

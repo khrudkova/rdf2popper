@@ -1,0 +1,68 @@
+[
+    {
+        "timestamp": "2026-03-26T12:40:48.473974",
+        "experiment": "imdb3",
+        "model_code": [
+            "f(V0,V1):- director(V1),actor(V0),movie(V2,V1),movie(V2,V0).",
+            "f(V0,V1):- gender(V1,V2),gender(V0,V2),movie(V3,V0),movie(V3,V1)."
+        ],
+        "metrics": {
+            "TP": 815,
+            "FN": 0,
+            "TN": 23546,
+            "FP": 0,
+            "Accuracy_%": 100.0,
+            "Precision_%": 100.0,
+            "Recall_%": 100.0,
+            "F1_Score_%": 100.0
+        },
+        "errors": {
+            "false_negatives": [],
+            "false_positives": []
+        }
+    },
+    {
+        "timestamp": "2026-03-26T12:47:41.519955",
+        "experiment": "imdb3",
+        "model_code": [
+            "f(V0,V1):- director(V1),actor(V0),movie(V2,V1),movie(V2,V0).",
+            "f(V0,V1):- gender(V1,V2),gender(V0,V2),movie(V3,V0),movie(V3,V1)."
+        ],
+        "metrics": {
+            "TP": 815,
+            "FN": 0,
+            "TN": 23546,
+            "FP": 0,
+            "Accuracy_%": 100.0,
+            "Precision_%": 100.0,
+            "Recall_%": 100.0,
+            "F1_Score_%": 100.0
+        },
+        "errors": {
+            "false_negatives": [],
+            "false_positives": []
+        }
+    },
+    {
+        "timestamp": "2026-03-26T12:49:58.813867",
+        "experiment": "imdb3",
+        "model_code": [
+            "f(V0,V1):- director(V1),actor(V0),movie(V2,V1),movie(V2,V0).",
+            "f(V0,V1):- gender(V1,V2),gender(V0,V2),movie(V3,V0),movie(V3,V1)."
+        ],
+        "metrics": {
+            "TP": 815,
+            "FN": 0,
+            "TN": 23546,
+            "FP": 0,
+            "Accuracy_%": 100.0,
+            "Precision_%": 100.0,
+            "Recall_%": 100.0,
+            "F1_Score_%": 100.0
+        },
+        "errors": {
+            "false_negatives": [],
+            "false_positives": []
+        }
+    }
+]

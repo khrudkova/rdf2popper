@@ -1,0 +1,65 @@
+[
+    {
+        "timestamp": "2026-03-26T12:40:48.673432",
+        "experiment": "trains1",
+        "model_code": [
+            "f(V0):- has_car(V0,V1),long(V1),roof_closed(V1),has_car(V0,V2),three_wheels(V2)."
+        ],
+        "metrics": {
+            "TP": 79,
+            "FN": 0,
+            "TN": 122,
+            "FP": 0,
+            "Accuracy_%": 100.0,
+            "Precision_%": 100.0,
+            "Recall_%": 100.0,
+            "F1_Score_%": 100.0
+        },
+        "errors": {
+            "false_negatives": [],
+            "false_positives": []
+        }
+    },
+    {
+        "timestamp": "2026-03-26T12:47:41.720928",
+        "experiment": "trains1",
+        "model_code": [
+            "f(V0):- has_car(V0,V1),long(V1),roof_closed(V1),has_car(V0,V2),three_wheels(V2)."
+        ],
+        "metrics": {
+            "TP": 79,
+            "FN": 0,
+            "TN": 122,
+            "FP": 0,
+            "Accuracy_%": 100.0,
+            "Precision_%": 100.0,
+            "Recall_%": 100.0,
+            "F1_Score_%": 100.0
+        },
+        "errors": {
+            "false_negatives": [],
+            "false_positives": []
+        }
+    },
+    {
+        "timestamp": "2026-03-26T12:49:59.032864",
+        "experiment": "trains1",
+        "model_code": [
+            "f(V0):- has_car(V0,V1),long(V1),roof_closed(V1),has_car(V0,V2),three_wheels(V2)."
+        ],
+        "metrics": {
+            "TP": 79,
+            "FN": 0,
+            "TN": 122,
+            "FP": 0,
+            "Accuracy_%": 100.0,
+            "Precision_%": 100.0,
+            "Recall_%": 100.0,
+            "F1_Score_%": 100.0
+        },
+        "errors": {
+            "false_negatives": [],
+            "false_positives": []
+        }
+    }
+]

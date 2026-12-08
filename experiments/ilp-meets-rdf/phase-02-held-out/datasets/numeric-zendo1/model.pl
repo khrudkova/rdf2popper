@@ -1,0 +1,1 @@
+zendo(A):- piece(A,C),contact(C,B),size(B,D),geq(D,4.12).

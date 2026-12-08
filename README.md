@@ -1,6 +1,8 @@
 # rdf2popper
 ## Package overview
 This package contains method for converting RDF N-Triples knowledge graphs to datasets used by the ILP system [Popper](https://github.com/logic-and-learning-lab/Popper).
+## Experiments
+See the [experiment index](experiments/README.md) for study-specific inputs, settings, and results.
 ## Dependencies
 - none
 ## Input

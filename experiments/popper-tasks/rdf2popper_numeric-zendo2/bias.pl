@@ -1,5 +1,5 @@
 max_vars(6).
-max_body(5).
+max_body(6).
 
 head_pred(zendo,1).
 body_pred(size,2).
@@ -30,7 +30,7 @@ direction(color,(in,out)).
 direction(size,(in,out)).
 %direction(position,(in,out,out)).
 direction(position_p3,(in,out)).
-direction(position_p1,(in,out)).
+direction(position_p1,(out,in)).
 direction(position_p2,(in,out)).
 direction(rotation,(in,out)).
 direction(orientation,(in,out)).

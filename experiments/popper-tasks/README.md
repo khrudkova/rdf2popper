@@ -51,45 +51,48 @@ Precision:1.00 Recall:1.00 TP:30 FN:0 TN:30 FP:0 Size:5
 zendo(A):- piece(A,B),contact(B,C),size(C,D),geq(D,4.12).
 ******************************
 ```
-## 3. numeric-zendo2
-- dataset [source](https://github.com/celinehocquette/numsynth-aaai23/tree/main/numsynth/examples/numeric-zendo2)
-- dataset contains 60 examples, 30 positive and 30 negative
+## 2. numeric-zendo2
 
-## 2.1 Obtaining a solution
-Once you have succesfully installed Popper, download the `rdf2popper_numeric-zendo2` folder.
-These are some changes in the `bias.pl` from the source dataset, as any _n_-ary relation (where _n > 2_) is transformed into set of binary relations. The changes are as follows:
-| **Original bias lines** | **Changed bias lines** |
-| :----------------------------------- | :------------------------------------------- |
-| body_pred(position,3).            | body_pred(position_p1,2).                  |
-|                                      | body_pred(position_p2,2).                  |
-|                                      | body_pred(position_p3,2).                  |
-| type(position,(piece,real,real)). | type(position_p1,(piece,piece)).          |
-|                                      | type(position_p2,(piece,real)).          |
-|                                      | type(position_p3,(piece,real)).           |
-| direction(position,(in,out,out)). | direction(position_p1,(in,out)).          |
-|                                      | direction(position_p2,(in,out)).          |
-|                                      | direction(position_p3,(in,out)).          |
+The [original NumSynth task](https://github.com/celinehocquette/numsynth-aaai23/tree/main/numsynth/examples/numeric-zendo2) has 30 positive and 30 negative examples. The round-trip task keeps those examples and represents each `position(P,X,Y)` fact through the three binary predicates `position_p1(T,P)`, `position_p2(T,X)`, and `position_p3(T,Y)`.
 
-After getting the folder, run numsynth-aaai23 (as there are numerical values in this dataset) and let it produce solution.
+### 2.1 Running the experiment
 
-The solution on **rdf2popper_numeric-zendo2** dataset:
+Use [NumSynth](https://github.com/celinehocquette/numsynth-aaai23) with numerical reasoning enabled. The reported rerun used revision `74d95a0`. The round-trip bias sets `max_body(6)` and `direction(position_p1,(out,in))`. The mode lets the learner obtain the tuple identifier `T` from a known piece `P`, then read the coordinates through `position_p2` and `position_p3`, whose modes are `(in,out)`.
+
+From `experiments/popper-tasks`, set `numsynth_dir` to the path of your NumSynth checkout and run the two tasks. The archived `bk.pl` directive on line 1 is missing its final period. The command adds it to the scratch copy used for the rerun.
+
+```bash
+numsynth_dir=/path/to/numsynth-aaai23
+run_dir=$(mktemp -d)
+cp -R rdf2popper_numeric-zendo2 "$run_dir/roundtrip"
+sed -i '1s/\r$//; 1s/^:-style_check(-discontiguous)$/&./' "$run_dir/roundtrip/bk.pl"
+python "$numsynth_dir/numsynth/popper.py" "$numsynth_dir/numsynth/examples/numeric-zendo2" --numerical-reasoning --timeout 90 --stats
+python "$numsynth_dir/numsynth/popper.py" "$run_dir/roundtrip" --numerical-reasoning --timeout 90 --stats
 ```
+
+### 2.2 Solution on the original Prolog task
+
+```text
 ********** SOLUTION **********
 Precision:1.00 Recall:1.00 TP:30 FN:0 TN:30 FP:0 Size:10
-zendo(A):- piece(A,D),rotation(D,B),geq(B,0.94),leq(B,4.309).
-zendo(A):- piece(A,D),position(D,B,E),add(E,B,F),leq(F,6.459).
+zendo(A):- piece(A,C),rotation(C,D),geq(D,0.94),leq(D,4.309).
+zendo(A):- piece(A,C),position(C,E,F),add(F,E,B),leq(B,6.459).
 ******************************
 ```
-## 2.1.1 Popper original solution
-The Popper solution, which is the information we want to match on transformed dataset was produced by [numsynth-aaai23 branch of Popper](https://github.com/celinehocquette/numsynth-aaai23/tree/main). The solution was produced on unchanged dataset and is as follows:
-```
+
+### 2.3 Solution on the round-trip task
+
+```text
 ********** SOLUTION **********
 Precision:1.00 Recall:1.00 TP:30 FN:0 TN:30 FP:0 Size:15
-zendo(A):- piece(A,B),size(B,D),leq(D,4.069),geq(D,3.0).
-zendo(A):- piece(A,D),rotation(D,B),geq(B,5.07),leq(B,5.179).
-zendo(A):- piece(A,D),rotation(D,B),geq(B,0.94),leq(B,4.309).
+zendo(A):- piece(A,C),rotation(C,B),geq(B,1.0),leq(B,4.309).
+zendo(A):- piece(A,C),size(C,B),leq(B,1.709),geq(B,1.57).
+zendo(A):- piece(A,C),size(C,B),geq(B,3.0),leq(B,4.069).
 ******************************
 ```
+
+Both runs finished within the 90-second limit and classified all 60 training examples correctly. The original program used a rotation interval and a coordinate-sum condition. The round-trip program used a rotation interval and two size intervals, without a coordinate-sum condition.
+
 ## 3. trains1
 - dataset [source](https://github.com/logic-and-learning-lab/Popper/tree/main/examples/trains1)
 - dataset contains 1 000 examples, 394 positive and 606 negative

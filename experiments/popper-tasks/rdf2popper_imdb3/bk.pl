@@ -1,4 +1,4 @@
-:-style_check(-discontiguous)
+:-style_check(-discontiguous).
 movie(abadlands2005,cbbb).
 actor(ageorgeclooney).
 actor(aantoninobruschetta).

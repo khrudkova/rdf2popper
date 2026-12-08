@@ -16,9 +16,9 @@ color(p0_0, red).
 orientation(p0_0, lhs).
 rotation(p0_0, 0.89).
 ```
-To receive a Prolog atoms, find a KG in N-Triples serialization format (or N-Triples like format) and run `rdf2popper`. For the described experiment, the dataset was created by transforming original dataset from the source by [`popper2rdf`](https://github.com/khrudkova/popper2rdf/edit/main/) to KG and then back to Prolog atoms. These datasets are provided within this repository.
+To receive a Prolog atoms, find a KG in N-Triples serialization format (or N-Triples like format) and run `rdf2popper`. For the described experiment, the dataset was created by transforming original dataset from the source by [`popper2rdf`](https://github.com/khrudkova/popper2rdf) to KG and then back to Prolog atoms. These datasets are provided within this repository.
 ## 1.2 Install Popper/numsynth-aaai23
-Instructions [here](https://github.com/logic-and-learning-lab/Popper) and [here](https://github.com/celinehocquette/numsynth-aaai23/tree/main).
+See the installation instructions for [Popper v4.3.0](https://github.com/logic-and-learning-lab/Popper/tree/v4.3.0) and [NumSynth](https://github.com/celinehocquette/numsynth-aaai23/tree/main).
 ## 1.3 Obtaining a solution
 Once you have succesfully installed Popper, download the `rdf2popper_numeric-zendo1` folder. It should contain three files:
 ```
@@ -59,13 +59,12 @@ The [original NumSynth task](https://github.com/celinehocquette/numsynth-aaai23/
 
 Use [NumSynth](https://github.com/celinehocquette/numsynth-aaai23) with numerical reasoning enabled. The reported rerun used revision `74d95a0`. The round-trip bias sets `max_body(6)` and `direction(position_p1,(out,in))`. The mode lets the learner obtain the tuple identifier `T` from a known piece `P`, then read the coordinates through `position_p2` and `position_p3`, whose modes are `(in,out)`.
 
-From `experiments/popper-tasks`, set `numsynth_dir` to the path of your NumSynth checkout and run the two tasks. The archived `bk.pl` directive on line 1 is missing its final period. The command adds it to the scratch copy used for the rerun.
+From `experiments/popper-tasks`, set `numsynth_dir` to the path of your NumSynth checkout and run the two tasks.
 
 ```bash
 numsynth_dir=/path/to/numsynth-aaai23
 run_dir=$(mktemp -d)
 cp -R rdf2popper_numeric-zendo2 "$run_dir/roundtrip"
-sed -i '1s/\r$//; 1s/^:-style_check(-discontiguous)$/&./' "$run_dir/roundtrip/bk.pl"
 python "$numsynth_dir/numsynth/popper.py" "$numsynth_dir/numsynth/examples/numeric-zendo2" --numerical-reasoning --timeout 90 --stats
 python "$numsynth_dir/numsynth/popper.py" "$run_dir/roundtrip" --numerical-reasoning --timeout 90 --stats
 ```
@@ -121,7 +120,7 @@ f(A):- has_car(A,B),long(B),roof_closed(B),has_car(A,C),three_wheels(C).
 ******************************
 ```
 ## 4. imdb3
-- dataset [source](https://github.com/logic-and-learning-lab/Popper/tree/main/examples/trains1)
+- dataset [source](https://github.com/logic-and-learning-lab/Popper/tree/main/examples/imdb3)
 - dataset contains 121 801 examples, 4 075 positive and 117 726 negative
 
 The Internet Movie Database (IMDb) is an online database containing information about movies, TV shows, and video games, as well as actors, directors, and other film industry professionals.

@@ -1,4 +1,4 @@
-:-style_check(-discontiguous)
+:-style_check(-discontiguous).
 size(p59_1,9.87).
 orientation(p17_0,rhs).
 position_p1(http___vseILPconvertor_position_p27_1_7_14_6_28__,p27_1).

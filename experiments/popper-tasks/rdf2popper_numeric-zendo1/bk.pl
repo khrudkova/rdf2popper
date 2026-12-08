@@ -1,4 +1,4 @@
-:-style_check(-discontiguous)
+:-style_check(-discontiguous).
 :- dynamic contact/2.
 
 
